@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thivyan Rajoo – Full stack web developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1b3fd8;--blue-d:#122a99;--yellow:#ffd60a;--gold:#f6b93b;--peri:#b4c2ff;--lime:#d3f36b;--sky:#a9dcff;--coral:#ffa07a;--lilac:#dccfff;--paper:#f4f6ff;--mint:#a8d8b9;--pink:#ffbdf2;--peach:#f6d0aa;--orange:#ff9468;--cream:#fff5df;--ink:#000;--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:"Work Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--hs:0.375rem 0.375rem 0 var(--ink)}
+*{box-sizing:border-box;margin:0;border-radius:0}
+html{font-size:clamp(16px,.5vw + 8.5px,24px)}
+body{font:400 1rem/1.55 var(--sans);color:var(--ink);padding:1.375rem;min-height:100vh;
+background:linear-gradient(112deg,var(--blue) 0 24%,var(--peach) 24% 52%,var(--orange) 52% 76%,#ffbcc9 76%) fixed}
+button,select,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 0.375rem var(--ink)}
+.frame{max-width:82.5rem;margin:0 auto;border:4px solid var(--ink);background:var(--peri);box-shadow:0.75rem 0.75rem 0 var(--ink);display:grid;grid-template-columns:13.125rem 1fr;gap:0}
+aside{padding:1.375rem 1rem;display:flex;flex-direction:column;gap:0.375rem}
+.logo{font:900 1.625rem/1 var(--serif);display:flex;align-items:center;gap:0.625rem;margin-bottom:1.375rem}
+.logo b{display:grid;place-items:center;width:2.5rem;height:2.125rem;border:3px solid var(--ink);background:var(--yellow);font-size:1.0625rem}
+nav{position:sticky;top:1rem;display:flex;flex-direction:column;gap:4px}
+nav a{padding:0.5625rem 0.75rem;font-weight:600;text-decoration:none;border:3px solid transparent}
+nav a:hover{border-color:var(--ink);background:var(--paper)}
+nav a.on{background:var(--ink);color:#fff}
+main{margin:1rem 1rem 1rem 0;border:4px solid var(--ink);background:var(--paper);padding:1.75rem;display:grid;gap:3.5rem;min-width:0}
+h2.sec{font:900 clamp(2.125rem,5vw,3.625rem)/1 var(--serif);letter-spacing:-.015em;margin-bottom:1.25rem}
+.btn{display:inline-block;border:3px solid var(--ink);padding:0.625rem 1.125rem;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.b{background:var(--blue)}.btn.y{background:var(--yellow);color:var(--ink)}.btn.w{background:var(--paper);color:var(--ink)}
+.card{border:3px solid var(--ink);background:#fff;box-shadow:var(--hs)}
+/* about */
+.about{display:grid;gap:2.25rem}
+.me{background:var(--coral);padding:1.375rem;display:grid;grid-template-columns:9.375rem 1fr;gap:1.25rem}
+.avatar{border:3px solid var(--ink);background:var(--blue);color:#fff;display:grid;place-items:center;font:900 4rem var(--serif);aspect-ratio:1;position:relative}
+.avatar:after{content:"";position:absolute;right:-3px;bottom:-3px;width:28%;height:28%;}
+.me h3{font:900 clamp(1.625rem,3.2vw,2.375rem)/1.05 var(--serif)}
+.role{margin:4px 0 0.75rem;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:.625rem;margin:.875rem 0}
+.tile{border:3px solid var(--ink);background:#ffd3c2;padding:0.5rem 0.5rem 0.375rem;min-width:0}
+.tile b{display:block;font:800 clamp(1rem,1.5vw,1.3rem)/1.15 var(--serif);overflow-wrap:anywhere}.tile span{font-size:0.8125rem}
+.me p.bio{max-width:62ch;margin-bottom:0.875rem}
+.me .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0.75rem}
+.xp{display:grid;gap:0}
+.xp .card{box-shadow:var(--hs)}
+.xi{padding:0.875rem 1rem;border-bottom:3px solid var(--ink)}
+.xi:last-child{border-bottom:0}
+.xi h4{font:800 1.0625rem/1.25 var(--serif)}.xi p{font-size:0.875rem}
+/* projects */
+.bar{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:space-between;margin-bottom:1.125rem}
+.chips{display:flex;flex-wrap:wrap;gap:0.5rem}
+.chip{border:3px solid var(--ink);background:#fff;padding:0.375rem 0.875rem;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.split{display:grid;grid-template-columns:minmax(16.25rem,23.75rem) 1fr;gap:1.75rem;align-items:start}
+.list{list-style:none;padding:0;display:grid;gap:1rem}
+.row{display:block;width:100%;text-align:left;border:3px solid var(--ink);background:#fff;padding:1rem 1.125rem;cursor:pointer;box-shadow:var(--hs)}
+.row:hover{background:#fff3b0}
+.row h3{font:800 1.5rem/1.15 var(--serif)}
+.row .meta{font-size:0.875rem;margin:0.375rem 0 0.625rem}
+.tags{display:flex;flex-wrap:wrap;gap:0.375rem}
+.tag{border:2px solid var(--ink);padding:1px 0.5rem;font-size:0.8125rem;font-weight:500;background:var(--lilac)}
+.row[aria-current=true]{--b:var(--blue);border-color:var(--blue);background:
+linear-gradient(var(--b),var(--b)) left top/1.375rem 0.375rem no-repeat,linear-gradient(var(--b),var(--b)) left top/0.375rem 1.375rem no-repeat,
+linear-gradient(var(--b),var(--b)) right top/1.375rem 0.375rem no-repeat,linear-gradient(var(--b),var(--b)) right top/0.375rem 1.375rem no-repeat,
+linear-gradient(var(--b),var(--b)) left bottom/1.375rem 0.375rem no-repeat,linear-gradient(var(--b),var(--b)) left bottom/0.375rem 1.375rem no-repeat,
+linear-gradient(var(--b),var(--b)) right bottom/1.375rem 0.375rem no-repeat,linear-gradient(var(--b),var(--b)) right bottom/0.375rem 1.375rem no-repeat,#fff}
+.empty{border:3px dashed var(--ink);padding:1.125rem;background:#fff}
+.detail{position:sticky;top:1rem;border:4px solid var(--ink);background:#fff;box-shadow:var(--hs);max-height:calc(100vh - 2rem);overflow:auto}
+.dh{background:var(--yellow);border-bottom:4px solid var(--ink);padding:1.25rem 1.5rem}
+.dh h3{font:900 clamp(2rem,4.2vw,3.125rem)/1.05 var(--serif)}
+.dh p{margin-top:0.5rem;max-width:60ch}
+.db{padding:1.375rem 1.5rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0.375rem 1.125rem;margin-bottom:1.125rem}
+dt{font-weight:600}
+.shot{display:block;border:3px solid var(--ink);background:var(--paper)}
+.shot img{display:block;width:100%;height:auto}
+.cap{margin:0.5rem 0 0.375rem;font-size:0.875rem}
+.thumbs h4{font:800 1.0625rem var(--serif);margin:0.75rem 0 0.375rem}
+.tr{display:flex;flex-wrap:wrap;gap:0.5rem}
+.th{width:5.25rem;height:3.5rem;border:3px solid var(--ink);padding:0;background:var(--paper);cursor:pointer;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.th[aria-pressed=true]{border-color:var(--blue);outline:3px solid var(--blue)}
+.db h4.s{font:800 1.375rem var(--serif);margin:1.375rem 0 0.5rem}
+.db ul{padding-left:1.25rem;max-width:64ch}.db li{margin-bottom:4px}
+.acts2{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem}
+.note{margin-top:1rem;font-size:0.875rem;border-left:0.375rem solid var(--blue);padding-left:0.75rem}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.375rem,1fr));gap:1.25rem}
+.sk{padding:1rem}.sk h3{font:800 1.25rem var(--serif);margin-bottom:0.625rem}
+.sk .tags{gap:0.5rem}.sk .tag{background:#fff;font-size:0.875rem;padding:2px 0.625rem}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr));gap:1.25rem}
+.hl .card{padding:1rem}.hl h3{font:800 1.25rem/1.2 var(--serif);margin-bottom:0.375rem}.hl p{font-size:0.9375rem}
+.hl .card:nth-child(1){background:var(--lilac)}.hl .card:nth-child(3){background:var(--sky)}
+@media(max-width:980px){.about{grid-template-columns:1fr}.split{grid-template-columns:1fr}.detail{position:static;max-height:none;overflow:visible}}
+@media(max-width:820px){body{padding:0.625rem}.frame{grid-template-columns:1fr;box-shadow:0.375rem 0.375rem 0 var(--ink)}aside{padding:0.875rem}.logo{margin-bottom:0.5rem}nav{position:static;flex-direction:row;flex-wrap:wrap}main{margin:0 0.625rem 0.625rem;padding:1rem;gap:2.75rem}.me{grid-template-columns:1fr}.avatar{max-width:7.5rem}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:.625rem;margin:.875rem 0}}
+@media(max-width:480px){.th{width:4.25rem;height:2.875rem}}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}.addr{transition:none!important}}
+.pane{display:none}.pane.on{display:block}
+main{min-height:70vh}
+.cbox{padding:1.5rem;background:var(--lilac);max-width:46rem}
+.cbox p{font:800 clamp(1.4rem,2.6vw,2rem)/1.2 var(--serif);margin-bottom:1rem}
+.reveal{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.75rem;min-width:0}
+.addr{display:inline-block;max-width:0;overflow:hidden;visibility:hidden;white-space:nowrap;transition:max-width .55s ease,visibility 0s .55s}
+.addr.open{max-width:100%;visibility:visible;transition:max-width .55s ease,visibility 0s}
+.addr a{display:inline-block;border:3px solid var(--ink);background:var(--yellow);padding:.65rem 1rem;font-weight:600;text-decoration:none;box-shadow:4px 4px 0 var(--ink);margin:0 4px 4px 0}
+.me .acts{align-items:flex-start}
+@media(max-width:480px){.addr{white-space:normal}.addr a{overflow-wrap:anywhere}.reveal{width:100%}}
+@media(max-width:820px){nav a{padding:.5rem .75rem}}
+.xh{font:900 clamp(1.6rem,3vw,2.2rem)/1.1 var(--serif);margin-bottom:.875rem}
+.acc{max-width:58rem}
+.ai{border-bottom:3px solid var(--ink)}.ai:last-child{border-bottom:0}
+.ah{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.125rem;cursor:pointer;background:#fff}
+.ah:hover{background:#fff3b0}
+.ah[aria-expanded=true]{background:var(--yellow)}
+.ah:focus-visible{outline:3px solid var(--blue);outline-offset:-6px;box-shadow:none}
+.ah b{display:block;font:800 1.2rem/1.25 var(--serif)}
+.ah span span,.ah small{display:block;font-size:.9rem;font-weight:500}
+.chev{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border:3px solid var(--ink);background:#fff;font:700 1.25rem/1 var(--sans)}
+.chev:before{content:"+"}.ah[aria-expanded=true] .chev:before{content:"\2212"}
+.ap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s;border-top:0 solid var(--ink)}
+.ap.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s;border-top-width:3px}
+.ap>div{overflow:hidden}
+.ap ul{padding:1rem 1.125rem 1rem 2.4rem}.ap li{margin-bottom:.5rem;max-width:68ch}
+.edu{padding:1rem 1.125rem;background:var(--lilac)}.edu b{display:block;font:800 1.2rem/1.25 var(--serif)}.edu span{font-size:.9rem;font-weight:500}
+@media(prefers-reduced-motion:reduce){.ap{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <aside>
+    <div class="logo"><b>TR</b>Thivyan</div>
+    <nav id="nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#work">Highlights</a><a href="#contact">Contact</a>
+    </nav>
+  </aside>
+  <main>
+    <section id="about" class="pane">
+      <h2 class="sec">About</h2>
+      <div class="about">
+        <div class="card me">
+          <div class="avatar" aria-hidden="true">TR</div>
+          <div>
+            <h3 id="name"></h3>
+            <p class="role" id="role"></p>
+            <div class="tiles" id="tiles"></div>
+            <p class="bio" id="bio"></p>
+          </div>
+          <div class="acts"><div class="reveal"><button class="btn rbtn" type="button" aria-expanded="false">Email me</button><span class="addr"><a class="addrlink" href="#"></a></span></div><a class="btn w" href="#projects">See projects</a></div>
+        </div>
+        <div>
+          <h3 class="xh">Experience</h3>
+          <div class="card acc" id="xp"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="pane">
+      <h2 class="sec">Projects</h2>
+      <div class="bar">
+        <div class="chips" id="chips" role="group" aria-label="Projects"></div>
+      </div>
+      <div class="split">
+        <div><ul class="list" id="list"></ul></div>
+        <article class="detail" id="detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="skills" class="pane">
+      <h2 class="sec">Skills</h2>
+      <div class="skills" id="skillgrid"></div>
+    </section>
+
+    <section id="work" class="pane">
+      <h2 class="sec">Highlights</h2>
+      <div class="hl" id="hl"></div>
+    </section>
+
+    <section id="contact" class="pane">
+      <h2 class="sec">Contact</h2>
+      <div class="card cbox">
+        <p>Have a project or a question? Send me an email.</p>
+        <div class="reveal"><button class="btn rbtn" type="button" aria-expanded="false">Email me</button><span class="addr"><a class="addrlink" href="#"></a></span><a class="btn w" id="gh" target="_blank" rel="noopener" href="#">GitHub</a></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ===== EDIT HERE ===== */
+const SITE={
+  name:"Thivyan Rajoo",
+  role:"Full stack web developer: PHP/Laravel, Angular and web security",
+  email:"thivyan.rajoo1997@gmail.com",
+  github:"https://github.com/Thivyan97",
+  bio:"I build and maintain web applications from backend architecture to frontend UI. I care about security (XSS fixes, secure coding, activity logging) and I use AI-assisted tools like Cursor to ship faster.",
+  tiles:[["5+","years"],["Laravel","backend"],["Angular","frontend"],["Secure","by habit"]]
+};
+const EXPERIENCE=[
+  {role:"Web Developer",org:"9Teqs Solution Sdn. Bhd.",dates:"Nov 2020 – Oct 2026",points:[
+    "Worked in a Scrum workflow with Trello, joining daily stand-ups and weekly client meetings to turn requests into features such as multi-tenant data isolation, payment integrations and customization tools.",
+    "Co-built a multi-tenant Laravel application and a cross-platform raffle app (Angular/Ionic frontend, Laravel backend) on DigitalOcean, Cloudflare and AWS S3, with isolated client data, payment gateways, local bank transfers, fair-draw logic, multi-language support and points minigames.",
+    "Designed a dynamic page builder admin tool so clients can change site layouts, colors and components themselves.",
+    "Built and maintained custom WordPress platforms, including a courier delivery system (5sends) and an e-commerce store.",
+    "Improved Laravel API speed and reliability, cutting load times from seconds to milliseconds, and improved search crawlability with better site structure and technical metadata.",
+    "Patched XSS vulnerabilities across client sites with ID encryption, stronger form validation and cleanup of unused or exposed URLs, and built a real-time logging system to track user activity across client websites."]},
+  {role:"Web Developer",org:"OG Solutions Sdn. Bhd.",dates:"Jan 2019 – Dec 2019",points:[
+    "Managed and developed the company website on WordPress, handling day-to-day content, maintenance and updates."]}
+];
+const EDUCATION={title:"Diploma of Computer Studies",school:"SEGI College Kuala Lumpur",year:"2018"};
+const SKILLS={
+  "Backend and CMS":["PHP","Laravel","REST APIs","SQL","WordPress"],
+  "Frontend":["JavaScript","Angular","Ionic","jQuery","HTML/CSS"],
+  "Security":["Vulnerability assessment","XSS mitigation","Secure coding","Activity logging"],
+  "Cloud":["AWS S3 and Cloud9","DigitalOcean","Cloudflare"],
+  "Tools":["Git and GitHub","Scrum and Trello","Cursor and Claude","SEO"],
+  "Languages":["Bahasa Malaysia","English","Tamil"]
+};
+const HIGHLIGHTS=[
+  ["Multi-tenant Laravel","Co-built an application with isolated client data, payment integrations and customization tools."],
+  ["Page builder admin","Designed a tool that lets clients change site layouts, colors and components on their own."],
+  ["Security fixes","Patched XSS issues across client sites with ID encryption, stronger form validation and cleanup of exposed URLs."],
+  ["Faster APIs","Tuned Laravel APIs to cut load times from seconds to milliseconds, and improved SEO crawlability."]
+];
+const P=(f,c,g)=>({src:"images/"+f+".jpg",cap:c,group:g});
+const PROJECTS=[{
+  id:"raffle",title:"Raffle",year:"2025–2026",
+  role:"Full stack developer (co-built)",stack:["Angular","Ionic","Laravel"],
+  tagline:"A free-to-start raffle platform. Earn points from daily actions and quests, convert them to tickets at transparent rates, and enter draws. There is always a no-purchase-necessary way to play.",
+  built:[
+    "Public storefront with upcoming drops, raffle browsing in list, grid and compact views, and raffle detail pages",
+    "Cross-platform app experience with a mobile side menu and account area",
+    "Member area for entries, wins, profile, referrals and notifications",
+    "Payment gateways, local bank transfers, fair-draw logic, multiple languages and points minigames",
+    "Laravel back office for products, gateways, behaviour reports, legal content and maintenance mode",
+    "Hosted on DigitalOcean with Cloudflare and AWS S3 storage"
+  ],
+  links:[/* {label:"Live demo",url:"https://..."},{label:"Source",url:"https://github.com/..."} */],
+  note:"Screenshots are from a demo site with sample data. The production platform is confidential.",
+  gallery:[
+    P("home","Home page: hero carousel and upcoming drops","Storefront"),
+    P("home-bottom","Home page: recommended raffles and footer","Storefront"),
+    P("all-raffles","All raffles in grid view with sorting and wishlist","Storefront"),
+    P("raffle-detail","Raffle detail: entries and ticket selector","Storefront"),
+    P("raffle-detail-bottom","Raffle detail: redemption info and suggestions","Storefront"),
+    P("my-entries","My entries with the account side panel","Storefront"),
+    P("m-detail","Mobile raffle detail","Mobile"),
+    P("m-menu","Mobile side menu","Mobile"),
+    P("m-account","Mobile account page","Mobile"),
+    P("bo-login","Back office sign in","Back office"),
+    P("bo-products","Manage products with filters and status","Back office"),
+    P("bo-payments","Payment gateways","Back office"),
+    P("bo-behaviour","User behaviour report","Back office"),
+    P("bo-terms","Terms and conditions editor with translations","Back office"),
+    P("bo-maintenance","Maintenance mode controls","Back office")
+  ]
+}];
+/* ===== END EDIT ===== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yr=p=>parseInt(p.year,10)||0;
+const state={tab:"all",id:PROJECTS[0].id,shot:0};
+const mailto="mailto:"+SITE.email;
+
+$("#name").textContent=SITE.name;$("#role").textContent=SITE.role;$("#bio").textContent=SITE.bio;
+$("#tiles").innerHTML=SITE.tiles.map(t=>`<div class="tile"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("");
+document.querySelectorAll(".addrlink").forEach(a=>{a.href=mailto;a.textContent=SITE.email});
+$("#gh").href=SITE.github;
+$("#xp").innerHTML=EXPERIENCE.map((x,n)=>`<div class="ai"><button class="ah" id="ab${n}" aria-expanded="${n===0}" aria-controls="ap${n}"><span><b>${esc(x.role)}</b><span>${esc(x.org)}</span><small>${esc(x.dates)}</small></span><span class="chev" aria-hidden="true"></span></button><div class="ap${n===0?" open":""}" id="ap${n}" role="region" aria-labelledby="ab${n}"><div><ul>${x.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></div></div>`).join("")
+  +`<div class="ai edu"><b>${esc(EDUCATION.title)}</b><span>${esc(EDUCATION.school)}, ${esc(EDUCATION.year)}</span></div>`;
+$("#xp").addEventListener("click",e=>{const b=e.target.closest(".ah");if(!b)return;const open=b.getAttribute("aria-expanded")!=="true";
+  document.querySelectorAll("#xp .ah").forEach(h=>{const on=h===b&&open;h.setAttribute("aria-expanded",on);document.getElementById(h.getAttribute("aria-controls")).classList.toggle("open",on)})});
+$("#skillgrid").innerHTML=Object.entries(SKILLS).map(([k,v],i)=>`<div class="card sk" style="background:${["#fff","var(--lilac)","#fff","var(--lime)","#fff","var(--sky)"][i%6]}"><h3>${esc(k)}</h3><div class="tags">${v.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div></div>`).join("");
+$("#hl").innerHTML=HIGHLIGHTS.map(h=>`<div class="card"><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join("");
+
+function visible(){const r=PROJECTS.filter(p=>state.tab==="all"||p.id===state.tab);r.sort((a,b)=>yr(b)-yr(a));return r}
+function renderChips(){const c=[["all","All"],...PROJECTS.map(p=>[p.id,p.title])];
+  $("#chips").innerHTML=c.map(x=>`<button class="chip" aria-pressed="${x[0]===state.tab}" data-c="${esc(x[0])}">${esc(x[1])}</button>`).join("")}
+function renderList(){const r=visible();
+  if(!r.length){$("#list").innerHTML='<li class="empty">No projects in this category yet. Choose All to see everything.</li>';return}
+  if(!r.some(p=>p.id===state.id)){state.id=r[0].id;state.shot=0}
+  $("#list").innerHTML=r.map(p=>`<li><button class="row" data-id="${p.id}" aria-current="${p.id===state.id}"><h3>${esc(p.title)}</h3><div class="meta">${esc(p.role)}, ${esc(p.year)}</div><div class="tags">${p.stack.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div></button></li>`).join("")}
+function renderDetail(){const p=PROJECTS.find(x=>x.id===state.id);if(!p||!visible().length){$("#detail").innerHTML="";return}
+  const g=p.gallery[state.shot]||p.gallery[0],groups=[...new Set(p.gallery.map(x=>x.group))];
+  const thumbs=groups.map(gr=>`<h4>${esc(gr)}</h4><div class="tr">`+p.gallery.map((x,i)=>x.group===gr?`<button class="th" data-i="${i}" aria-pressed="${i===state.shot}" aria-label="${esc(x.cap)}"><img src="${x.src}" alt="" loading="lazy"></button>`:"").join("")+`</div>`).join("");
+  const links=p.links.map((l,i)=>`<a class="btn ${i?"w":"y"}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+  $("#detail").innerHTML=`<div class="dh"><h3>${esc(p.title)}</h3><p>${esc(p.tagline)}</p></div><div class="db">
+  <dl><dt>Role</dt><dd>${esc(p.role)}</dd><dt>Year</dt><dd>${esc(p.year)}</dd><dt>Stack</dt><dd>${esc(p.stack.join(", "))}</dd></dl>
+  <a class="shot" href="${g.src}" target="_blank" rel="noopener" title="Open full size"><img src="${g.src}" alt="${esc(g.cap)}"></a><p class="cap">${esc(g.cap)}</p>
+  <div class="thumbs">${thumbs}</div><h4 class="s">What I worked on</h4><ul>${p.built.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+  <p class="note">${esc(p.note)}</p></div>`}
+const all=()=>{renderChips();renderList();renderDetail()};
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){state.tab=b.dataset.c;if(state.tab!=="all"){state.id=state.tab;state.shot=0}all()}});
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;state.id=b.dataset.id;state.shot=0;renderList();renderDetail();
+  if(matchMedia("(max-width:980px)").matches)$("#detail").scrollIntoView()});
+$("#detail").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;state.shot=+b.dataset.i;renderDetail()});
+const PANES=["about","projects","skills","work","contact"],links=[...document.querySelectorAll("#nav a")];
+function show(){let id=location.hash.slice(1);if(!PANES.includes(id))id="about";
+  PANES.forEach(p=>document.getElementById(p).classList.toggle("on",p===id));
+  links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));scrollTo(0,0)}
+addEventListener("hashchange",show);
+document.addEventListener("click",e=>{const b=e.target.closest(".rbtn");if(!b)return;
+  const o=b.parentElement.querySelector(".addr").classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide email":"Email me"});
+show();
+all();
+</script>
+</body>
+</html>
